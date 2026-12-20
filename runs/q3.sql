@@ -1,3 +1,1 @@
-SELECT a.airline_name AS answer, SUM(f.cancelled) AS cancellations
-FROM (SELECT DISTINCT * FROM flights) f JOIN airlines a USING (airline_code)
-GROUP BY a.airline_name ORDER BY cancellations DESC LIMIT 3
+SELECT a.airline_name AS answer, printf('%.2f', 100.0 * SUM(cancelled) / COUNT(*)) AS cancel_rate, SUM(cancelled) AS cancelled, COUNT(*) AS scheduled FROM (SELECT DISTINCT * FROM flights) f JOIN airlines a USING (airline_code) GROUP BY a.airline_name HAVING COUNT(*) >= 1000 ORDER BY 1.0 * SUM(cancelled) / COUNT(*) DESC LIMIT 3

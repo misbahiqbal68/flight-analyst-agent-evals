@@ -1,3 +1,1 @@
-SELECT printf('%.2f', AVG(arr_delay)) AS answer
-FROM (SELECT DISTINCT * FROM flights)
-WHERE arr_delay IS NOT NULL AND cancelled = 0 AND diverted = 0
+SELECT printf('%.2f', AVG(CASE WHEN cancelled = 0 AND diverted = 0 THEN MAX(arr_delay, 0) END)) AS answer FROM (SELECT DISTINCT * FROM flights)
