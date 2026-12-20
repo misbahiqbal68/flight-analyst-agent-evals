@@ -1,5 +1,7 @@
 # Agent evals: catching regressions in a data analyst agent
 
+**Live console:** https://misbahiqbal68-flight-analyst-agent-evals.netlify.app
+
 An AI agent answers questions about 91,956 real US flights by writing SQL and following a written playbook. After someone edited that playbook, its eval score fell from 6/6 to 2/6. This project traces each wrong answer to the rule that caused it, fixes the rules and gets the score back to 6/6.
 
 ![Agent console showing three eval runs](docs/console.png)
