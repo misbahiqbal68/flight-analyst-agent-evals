@@ -1,0 +1,26 @@
+{
+  "q1": {
+    "answer": "20700",
+    "sql": "SELECT COUNT(*) AS answer\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL AND cancelled = 0 AND diverted = 0 AND flight_date = '2025-11-30'\n"
+  },
+  "q2": {
+    "answer": "73.03",
+    "sql": "SELECT printf('%.2f', 100.0 * SUM(arr_delay < 15) / COUNT(*)) AS answer, COUNT(*) AS flights\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\n"
+  },
+  "q3": {
+    "answer": "SkyWest Airlines",
+    "sql": "SELECT a.airline_name AS answer, SUM(f.cancelled) AS cancellations\nFROM (SELECT DISTINCT * FROM flights) f JOIN airlines a USING (airline_code)\nGROUP BY a.airline_name ORDER BY cancellations DESC LIMIT 3\n"
+  },
+  "q4": {
+    "answer": "14.91",
+    "sql": "SELECT printf('%.2f', AVG(arr_delay)) AS answer\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL AND cancelled = 0 AND diverted = 0\n"
+  },
+  "q5": {
+    "answer": "DEN",
+    "sql": "SELECT origin AS answer, COUNT(*) AS departures\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\nGROUP BY origin ORDER BY departures DESC LIMIT 3\n"
+  },
+  "q6": {
+    "answer": "ORD-SEA",
+    "sql": "SELECT origin || '-' || dest AS answer, printf('%.2f', AVG(arr_delay)) AS avg_delay, COUNT(*) AS completed\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL AND cancelled = 0 AND diverted = 0\nGROUP BY origin, dest HAVING COUNT(*) >= 50\nORDER BY AVG(arr_delay) DESC LIMIT 3\n"
+  }
+}
